@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { NAV_LINKS } from "../../../constant/navigation";
 import { PROFILE } from "../../../constant/profile";
 import { CustomNavLink } from "./NavLink";
@@ -9,8 +10,20 @@ interface NavbarProps {
 
 export function Navbar({ onOpenCv }: NavbarProps) {
   const [activeHref, setActiveHref] = useState<string>("#projects");
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === "/";
+  const currentActiveHref = isHome
+    ? activeHref
+    : location.pathname === "/projects"
+      ? "#projects"
+      : "";
 
   useEffect(() => {
+    if (!isHome) {
+      return;
+    }
+
     const updateActiveSection = () => {
       const scrollBottom = window.innerHeight + window.scrollY;
       const docHeight = document.documentElement.scrollHeight;
@@ -47,15 +60,28 @@ export function Navbar({ onOpenCv }: NavbarProps) {
       window.removeEventListener("scroll", updateActiveSection);
       window.removeEventListener("resize", updateActiveSection);
     };
-  }, []);
+  }, [isHome, location.pathname]);
+
+  const handleNavSelect = (href: string) => {
+    setActiveHref(href);
+    if (!isHome) {
+      navigate(`/${href}`);
+    }
+  };
 
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-neutral-200/80 bg-canvas/90 backdrop-blur-md">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-3.5 sm:px-10 md:py-4 lg:px-12 xl:px-16">
           <a
-            href="#top"
-            onClick={() => setActiveHref("#projects")}
+            href={isHome ? "#top" : "/#top"}
+            onClick={(event) => {
+              if (!isHome) {
+                event.preventDefault();
+                navigate("/#top");
+              }
+              setActiveHref("#projects");
+            }}
             className="inline-flex items-center rounded-md bg-ink px-3.5 py-2 text-xs font-bold tracking-tight text-white transition-transform hover:-translate-y-0.5 sm:text-sm"
           >
             Naufal Dzaky
@@ -69,8 +95,8 @@ export function Navbar({ onOpenCv }: NavbarProps) {
                     <CustomNavLink
                       {...item}
                       variant="desktop"
-                      isActive={activeHref === item.href}
-                      onSelect={setActiveHref}
+                      isActive={currentActiveHref === item.href}
+                      onSelect={handleNavSelect}
                     />
                   </li>
                 ))}
@@ -111,8 +137,8 @@ export function Navbar({ onOpenCv }: NavbarProps) {
               <CustomNavLink
                 {...item}
                 variant="mobile"
-                isActive={activeHref === item.href}
-                onSelect={setActiveHref}
+                isActive={currentActiveHref === item.href}
+                onSelect={handleNavSelect}
               />
             </li>
           ))}

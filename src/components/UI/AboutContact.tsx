@@ -106,7 +106,7 @@ export default function AboutContact({ onOpenCv }: AboutContactProps) {
             <div className="mb-6 flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="text-xl font-bold tracking-tight text-white underline-offset-4 transition-colors hover:text-[#e7a080] hover:underline sm:text-2xl"
+                className="break-all text-xl font-bold tracking-tight text-white underline-offset-4 transition-colors hover:text-[#e7a080] hover:underline sm:break-normal sm:text-2xl"
               >
                 {PROFILE.email}
               </a>

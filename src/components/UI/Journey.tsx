@@ -7,12 +7,14 @@ export default function Journey() {
         <p className="mb-2.5 text-[10px] font-bold tracking-[0.18em] text-accent uppercase">
           03 / MY JOURNEY
         </p>
-        <h2 className="mb-3 text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl">
-          My Work Experience
-        </h2>
-        <p className="mb-10 max-w-xl font-body text-sm text-neutral-600">
-          Pengalaman kerja dan asistensi yang membentuk cara saya bekerja.
-        </p>
+        <div className="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <h2 className="text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl">
+            My Work Experience
+          </h2>
+          <p className="font-body text-xs text-neutral-500">
+            Pengalaman kerja dan asistensi yang membentuk cara saya bekerja.
+          </p>
+        </div>
 
         <div className="hidden grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_180px] gap-6 border-b border-neutral-200 pb-3 text-[10px] font-bold tracking-[0.16em] text-neutral-400 uppercase md:grid">
           <span>PERAN</span>
@@ -54,7 +56,7 @@ export default function Journey() {
           ))}
         </ul>
 
-        <div className="mt-10 pt-2">
+        <div className="mt-12 pt-2">
           <h3 className="mb-5 text-sm font-bold text-ink">
             Prestasi Kompetisi
           </h3>

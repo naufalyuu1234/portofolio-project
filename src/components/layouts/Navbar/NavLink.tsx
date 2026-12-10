@@ -1,4 +1,6 @@
+import type { MouseEvent } from "react";
 import { FiBriefcase, FiLayers, FiUser } from "react-icons/fi";
+import { useLocation } from "react-router-dom";
 import type { NavIconKey, NavItem } from "../../../constant/navigation";
 
 interface CustomNavLinkProps extends NavItem {
@@ -23,12 +25,22 @@ export function CustomNavLink({
   onSelect,
 }: CustomNavLinkProps) {
   const Icon = ICONS[icon];
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+  const resolvedHref = isHome ? href : `/${href}`;
+
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!isHome) {
+      event.preventDefault();
+    }
+    onSelect?.(href);
+  };
 
   if (variant === "mobile") {
     return (
       <a
-        href={href}
-        onClick={() => onSelect?.(href)}
+        href={resolvedHref}
+        onClick={handleClick}
         aria-current={isActive ? "page" : undefined}
         className={`flex min-h-[50px] flex-col items-center justify-center gap-1 rounded-xl border px-1 py-1.5 text-center transition-all ${
           isActive
@@ -50,8 +62,8 @@ export function CustomNavLink({
 
   return (
     <a
-      href={href}
-      onClick={() => onSelect?.(href)}
+      href={resolvedHref}
+      onClick={handleClick}
       aria-current={isActive ? "page" : undefined}
       className={`inline-flex items-center rounded-lg border px-4 py-2 text-sm transition-all ${
         isActive

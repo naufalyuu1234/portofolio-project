@@ -3,6 +3,7 @@ import { FiPrinter, FiX } from "react-icons/fi";
 import { COMPETITIONS, WORK_EXPERIENCE } from "../../constant/journey";
 import { PROFILE } from "../../constant/profile";
 import { TECHNOLOGIES } from "../../constant/technologies";
+import { trapFocus } from "../../utils/trapFocus";
 
 interface CvModalProps {
   isOpen: boolean;
@@ -11,6 +12,7 @@ interface CvModalProps {
 
 export function CvModal({ isOpen, onClose }: CvModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -23,6 +25,7 @@ export function CvModal({ isOpen, onClose }: CvModalProps) {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
+      trapFocus(event, panelRef.current);
     };
 
     const previousOverflow = document.body.style.overflow;
@@ -47,6 +50,7 @@ export function CvModal({ isOpen, onClose }: CvModalProps) {
       onClick={onClose}
     >
       <div
+        ref={panelRef}
         className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-6 shadow-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >

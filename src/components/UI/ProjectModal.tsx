@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { FiArrowUpRight, FiCheck, FiX } from "react-icons/fi";
 import type { ProjectItem } from "../../constant/project/types";
+import { trapFocus } from "../../utils/trapFocus";
 import { ProjectThumbnail } from "./ProjectThumbnail";
 
 interface ProjectModalProps {
@@ -10,6 +11,7 @@ interface ProjectModalProps {
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!project) return;
@@ -22,6 +24,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
+      trapFocus(event, panelRef.current);
     };
 
     const previousOverflow = document.body.style.overflow;
@@ -46,6 +49,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       onClick={onClose}
     >
       <div
+        ref={panelRef}
         className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-5 shadow-2xl sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >

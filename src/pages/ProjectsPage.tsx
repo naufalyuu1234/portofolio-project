@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ProjectCard } from "../components/UI/ProjectCard";
 import { ProjectModal } from "../components/UI/ProjectModal";
+import { SectionHeader } from "../components/UI/SectionHeader";
 import { PROJECTS } from "../constant/project/projects";
 import type { ProjectCategory, ProjectItem } from "../constant/project/types";
 
@@ -41,22 +42,16 @@ export default function ProjectsPage() {
           </Link>
         </div>
 
-        <p className="mb-2.5 text-[10px] font-bold tracking-[0.18em] text-accent uppercase">
-          ALL PROJECTS · {PROJECTS.length} KARYA
-        </p>
-
-        <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-          <h1 className="text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl">
-            Semua Project Saya
-          </h1>
-          <p className="font-body text-xs text-neutral-500">
-            Klik kartu proyek untuk melihat ringkasan fitur &amp; peran.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow={`All Projects · ${PROJECTS.length} Karya`}
+          title="Semua Project Saya"
+          titleAs="h1"
+          description="Klik kartu proyek untuk melihat ringkasan fitur & peran."
+        />
 
         {SHOW_FILTERS && (
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter projects by category"
             className="mb-8 flex flex-wrap gap-2 sm:gap-3"
           >
@@ -66,9 +61,8 @@ export default function ProjectsPage() {
               return (
                 <button
                   key={category}
-                  role="tab"
                   type="button"
-                  aria-selected={isActive}
+                  aria-pressed={isActive}
                   onClick={() => setActiveCategory(category)}
                   className={`h-10 cursor-pointer rounded-lg border px-5 text-sm transition-all ${
                     isActive

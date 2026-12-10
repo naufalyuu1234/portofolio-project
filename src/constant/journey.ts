@@ -13,9 +13,11 @@ export type CompetitionItem = {
   description?: string;
 };
 
+// Satu entri per pengalaman (id unik). Set `isCurrent: true` HANYA untuk
+// pekerjaan yang masih berlangsung — hanya entri ini yang diberi penanda hijau.
 export const WORK_EXPERIENCE: readonly WorkExperienceItem[] = [
   {
-    id: "LEPKOM Assistant",
+    id: "lepkom-assistant",
     role: "Asisten Laboratorium LEPKOM",
     description:
       "Membantu praktikan dalam kegiatan praktik, seperti problem solving, debugging, dan pengembangan proyek.",

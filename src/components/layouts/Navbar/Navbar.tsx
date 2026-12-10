@@ -131,7 +131,7 @@ export function Navbar({ onOpenCv }: NavbarProps) {
         aria-label="Navigasi mobile"
         className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 md:hidden"
       >
-        <ul className="pointer-events-auto mx-auto grid max-w-md grid-cols-3 gap-1.5 rounded-2xl border border-neutral-200/90 bg-white/95 p-1.5 shadow-lg shadow-neutral-900/10 backdrop-blur-md">
+        <ul className="pointer-events-auto mx-auto grid max-w-md grid-cols-4 gap-1 rounded-2xl border border-neutral-200/90 bg-white/95 p-1.5 shadow-lg shadow-neutral-900/10 backdrop-blur-md">
           {NAV_LINKS.map((item) => (
             <li key={item.href}>
               <CustomNavLink

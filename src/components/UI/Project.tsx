@@ -1,9 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { PROJECTS } from "../../constant/project/projects";
-import type { ProjectCategory, ProjectItem } from "../../constant/project/types";
+import type {
+  ProjectCategory,
+  ProjectItem,
+} from "../../constant/project/types";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectModal } from "./ProjectModal";
+import { SectionHeader } from "./SectionHeader";
 
 const MAX_ALL_PROJECTS_PREVIEW = 4;
 
@@ -37,22 +41,15 @@ export function Project() {
   return (
     <section id="projects" className="border-b border-neutral-200/70 bg-canvas">
       <div className="mx-auto w-full max-w-7xl px-6 py-12 sm:px-10 lg:px-12 lg:py-16 xl:px-16">
-        <p className="mb-2.5 text-[10px] font-bold tracking-[0.18em] text-accent uppercase">
-          01 / SELECTED WORK
-        </p>
-
-        <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-          <h2 className="text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl">
-            Featured Projects
-          </h2>
-          <p className="font-body text-xs text-neutral-500">
-            Klik kartu proyek untuk melihat ringkasan fitur &amp; peran.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="01 / Selected Work"
+          title="Featured Projects"
+          description="Klik kartu proyek untuk melihat ringkasan fitur & peran."
+        />
 
         {SHOW_FILTERS && (
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter projects by category"
             className="mb-8 flex flex-wrap gap-2 sm:gap-3"
           >
@@ -62,9 +59,8 @@ export function Project() {
               return (
                 <button
                   key={category}
-                  role="tab"
                   type="button"
-                  aria-selected={isActive}
+                  aria-pressed={isActive}
                   onClick={() => setActiveCategory(category)}
                   className={`h-10 cursor-pointer rounded-lg border px-5 text-sm transition-all ${
                     isActive

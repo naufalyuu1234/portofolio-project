@@ -1,4 +1,4 @@
-export type NavIconKey = "portfolio" | "experience" | "about";
+export type NavIconKey = "portfolio" | "skills" | "experience" | "about";
 
 export type NavItem = {
   href: string;
@@ -8,6 +8,7 @@ export type NavItem = {
   sectionIds: readonly string[];
 };
 
+// Urutan mengikuti alur halaman: proyek → keahlian → pengalaman → kontak.
 export const NAV_LINKS: readonly NavItem[] = [
   {
     href: "#projects",
@@ -17,16 +18,23 @@ export const NAV_LINKS: readonly NavItem[] = [
     sectionIds: ["top", "projects"],
   },
   {
+    href: "#skills",
+    label: "Skills",
+    mobileLabel: "Skills",
+    icon: "skills",
+    sectionIds: ["skills"],
+  },
+  {
     href: "#experience",
     label: "Experience",
     mobileLabel: "Experience",
     icon: "experience",
-    sectionIds: ["experience", "journey"],
+    sectionIds: ["experience"],
   },
   {
     href: "#about",
-    label: "About And Contact",
-    mobileLabel: "About & Contact",
+    label: "About & Contact",
+    mobileLabel: "Contact",
     icon: "about",
     sectionIds: ["about", "contact"],
   },

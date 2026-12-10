@@ -59,11 +59,27 @@ export function Hero({ onOpenCv }: HeroProps) {
                 <button
                   type="button"
                   onClick={onOpenCv}
+                  aria-haspopup="dialog"
                   className={`${BUTTON_BASE} ${BUTTON_OUTLINE} cursor-pointer`}
                 >
-                  Lihat CV (PDF) <span aria-hidden="true">↗</span>
+                  Lihat CV <span aria-hidden="true">↗</span>
                 </button>
               )}
+
+              <a
+                href="#contact"
+                className="group inline-flex h-10 items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-bold text-ink transition-colors hover:text-accent sm:justify-start"
+              >
+                <span className="underline decoration-accent/60 decoration-2 underline-offset-4">
+                  Hubungi Saya
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-0.5"
+                >
+                  →
+                </span>
+              </a>
             </div>
           </div>
 

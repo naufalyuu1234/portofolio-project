@@ -1,5 +1,5 @@
 import type { MouseEvent } from "react";
-import { FiBriefcase, FiLayers, FiUser } from "react-icons/fi";
+import { FiBriefcase, FiLayers, FiTool, FiUser } from "react-icons/fi";
 import { useLocation } from "react-router-dom";
 import type { NavIconKey, NavItem } from "../../../constant/navigation";
 
@@ -11,6 +11,7 @@ interface CustomNavLinkProps extends NavItem {
 
 const ICONS: Record<NavIconKey, typeof FiLayers> = {
   portfolio: FiLayers,
+  skills: FiTool,
   experience: FiBriefcase,
   about: FiUser,
 };

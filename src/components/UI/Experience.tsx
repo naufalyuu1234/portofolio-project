@@ -1,4 +1,5 @@
 import { FiBox, FiEdit2, FiSmartphone } from "react-icons/fi";
+import { SectionHeader } from "./SectionHeader";
 
 const SERVICES = [
   {
@@ -25,19 +26,13 @@ const SERVICES = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="border-b border-neutral-200/70 bg-canvas">
+    <section id="skills" className="border-b border-neutral-200/70 bg-canvas">
       <div className="mx-auto w-full max-w-7xl px-6 py-12 sm:px-10 lg:px-12 lg:py-16 xl:px-16">
-        <p className="mb-2.5 text-[10px] font-bold tracking-[0.18em] text-accent uppercase">
-          02 / WHAT I DO
-        </p>
-        <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-          <h2 className="text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl">
-            Skills &amp; Services
-          </h2>
-          <p className="font-body text-xs text-neutral-500">
-            Bidang keahlian utama dalam merancang dan membangun produk digital.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="02 / What I Do"
+          title="Skills & Services"
+          description="Bidang keahlian utama dalam merancang dan membangun produk digital."
+        />
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {SERVICES.map(({ id, title, description, Icon }) => (
